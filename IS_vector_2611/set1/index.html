@@ -20,7 +20,7 @@
     <div>
       <h2>Task Overview:</h2>
       <p>
-        The goal of this task is to evaluate the <strong>accent</strong> and <strong>naturalness</strong> each speech sample.
+        The goal of this task is to evaluate the <strong>accent</strong> and <strong>naturalness</strong> of each speech sample.
         Please listen carefully to each audio clip and rate the speech samples. 
         
         <!-- <strong>You must be a native speaker of English or speech researcher to participate in this task.</strong> -->
@@ -68,11 +68,6 @@
     </li>
     <li>
       Before the main test, you will complete a brief <strong>trial session</strong> to get familiar with the task format.
-    </li>
-    <li>
-      <!-- After completing the task, <strong>return to MTurk and submit your confirmation code</strong>. This code is generated only once. You may not be compensated if you fail to submit it. -->
-      After completing the task, a response file will be automatically downloaded to your local computer. <br><strong>Please send the reponse file to Jihwan Lee (jihwan@usc.edu).</strong> Thank you.
-
     </li>
   </ol>
   
@@ -215,10 +210,8 @@
     <h2>Thank You!</h2>
     <p>Your responses have been recorded successfully.</p>
     <p>We sincerely appreciate your participation in this study.</p>
-    <p><strong>Your completion code:</strong></p>
-    <p style="font-size: 24px; font-weight: bold;" id="completionCode">LOADING...</p>
   
-      <p>Sometimes the responses fail to upload automatically, so please <strong>send the json file to Jihwan Lee</strong> (jihwan@usc.edu).</p>
+      <p>Sometimes the responses fail to upload automatically. If you see an error message, please <strong>send the result file (json) to the sender</strong>.</p>
 
 
     <!-- <p>Return to MTurk and paste this code into the HIT submission box.</p> -->
@@ -581,7 +574,6 @@ function submitInfo() {
   document.getElementById('uploadingPage').style.display = 'block';
 
   const code = generateCompletionCode();
-  document.getElementById('completionCode').innerText = code;
 
   results["completionCode"] = code;
   results["Participant Info"]["taskId"] = taskId;
@@ -604,7 +596,6 @@ function submitInfo() {
     body: JSON.stringify(payload)
   }).then(res => console.log("✅ Submitted to server")).catch(err => {
     console.error("❌ Upload failed:", err);
-    alert("Oops! Could not save your results. Please contact the requester.");
   });
 
   // Also record the full response in a Google Form (backup log)
@@ -613,7 +604,10 @@ function submitInfo() {
   formData.append("entry.1610813608", JSON.stringify(payload));
   fetch(formUrl, { method: "POST", mode: "no-cors", body: formData })
     .then(() => console.log("✅ Submitted to Google Form"))
-    .catch(err => console.error("❌ Google Form upload failed:", err));
+    .catch(err => {
+      console.error("❌ Google Form upload failed:", err);
+      alert("Oops! Your responses could not be uploaded. Please send the result file (json) that was just downloaded to the sender.");
+    });
 
   const timestamp = new Date().toISOString().replace(/[:.]/g, '-');
   const filename = `response_${code}_${timestamp}.json`;
